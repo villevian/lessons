@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EI at Work — Interactive Lesson</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#89c4be;--teal-light:#b8ddd9;--teal-pale:#e8f4f2;--teal-dark:#2a6868;--teal-deep:#1a4f4f;--white:#ffffff;--surface:#f7f9f8;--ink:#1e2822;--ink-soft:#546060;--ink-muted:#8a9898;--border:#dce8e6;--correct:#4caf87;--wrong:#e06060}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;font-weight:300;background:var(--white);color:var(--ink);line-height:1.7;font-size:15px}
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--teal);z-index:200;transition:width .2s}
+nav{position:fixed;top:3px;left:0;right:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 40px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal-dark);letter-spacing:.1em;text-transform:uppercase}
+.nav-links{display:flex;gap:6px}
+.nl{font-family:'JetBrains Mono',monospace;font-size:10px;padding:5px 12px;border-radius:14px;border:1px solid var(--border);background:var(--white);color:var(--ink-muted);cursor:pointer;transition:all .15s;text-decoration:none;white-space:nowrap}
+.nl:hover,.nl.active{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep)}
+.hero{min-height:100vh;display:flex;align-items:center;background:var(--ink);position:relative;overflow:hidden;padding-top:55px}
+.geo{position:absolute;background:var(--teal);border-radius:4px}
+.g1{width:380px;height:460px;top:-80px;left:-100px;transform:rotate(-12deg);opacity:.12}
+.g2{width:300px;height:420px;top:-60px;right:-80px;transform:rotate(10deg);opacity:.1}
+.g3{width:220px;height:320px;bottom:40px;right:80px;transform:rotate(-8deg);opacity:.07}
+.hero-inner{max-width:860px;margin:0 auto;padding:0 60px;position:relative;z-index:1}
+.lesson-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.lesson-tag::before{content:'';width:32px;height:1px;background:var(--teal)}
+h1{font-family:'Cormorant Garamond',serif;font-size:68px;font-weight:300;line-height:1.05;color:#fff;margin-bottom:10px}
+h1 em{font-style:italic;color:var(--teal-light)}
+.hero-sub{font-size:20px;font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(255,255,255,.5);margin-bottom:40px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:56px}
+.pill{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;padding:5px 14px;border-radius:20px;text-transform:uppercase}
+.pt{background:var(--teal-pale);color:var(--teal-deep)}
+.pd{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
+.scroll-hint{display:flex;align-items:center;gap:12px;font-size:12px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace;letter-spacing:.08em}
+.scroll-arrow{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;animation:bounce 2s ease-in-out infinite;font-size:14px}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.wrap{max-width:860px;margin:0 auto;padding:0 60px}
+.sec{padding:80px 0;border-bottom:1px solid var(--border);scroll-margin-top:60px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px}
+.sn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.08em;flex-shrink:0}
+h2{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--ink);line-height:1.15}
+.st{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal-dark);padding:3px 10px;background:var(--teal-pale);border-radius:10px;margin-left:auto;white-space:nowrap;flex-shrink:0}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.oc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;gap:12px}
+.bd{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.ot{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.ob{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+.bridge{background:var(--teal-deep);color:#fff;border-radius:12px;padding:22px 26px;margin-top:24px}
+.bl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-light);margin-bottom:10px}
+.bridge p{font-size:14px;line-height:1.75;color:rgba(255,255,255,.85);font-style:italic}
+.img-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.img-card{border-radius:10px;overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--surface);border:1px solid var(--border)}
+.img-card img{width:100%;height:100%;object-fit:cover;display:block}
+.img-cap{position:absolute;bottom:0;left:0;right:0;background:rgba(26,79,79,.82);color:#fff;font-size:11.5px;font-style:italic;padding:8px 10px;line-height:1.45;text-align:left}
+.img-ph{aspect-ratio:4/3;background:var(--surface);border:2px dashed var(--teal-light);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink-muted);font-size:12px;font-family:'JetBrains Mono',monospace}
+.mi{font-size:14px;color:var(--ink-soft);margin-bottom:16px;padding:12px 16px;background:var(--teal-pale);border-radius:8px;border-left:3px solid var(--teal)}
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mc-label{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted);margin-bottom:8px}
+.m-item{padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:13px;line-height:1.45;cursor:pointer;transition:all .18s;background:var(--white);user-select:none;display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.m-item:hover{border-color:var(--teal);background:var(--teal-pale)}
+.m-item.selected{border-color:var(--teal-dark);background:var(--teal-pale);box-shadow:0 0 0 2px var(--teal)}
+.m-item.correct{border-color:var(--correct);background:#f0faf5;color:#1a6040;pointer-events:none;opacity:.7}
+.m-item.wrong{border-color:var(--wrong);background:#fdf2f2;animation:shk .35s ease}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mn{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-muted);flex-shrink:0}
+.mscore{text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal-dark);margin-top:12px;height:20px}
+.btn-r{padding:7px 18px;border:1px solid var(--border);border-radius:16px;background:var(--white);font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;color:var(--ink-soft);transition:all .15s;display:block;margin:12px auto 0}
+.btn-r:hover{border-color:var(--teal);color:var(--teal-dark)}
+.prep-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.pc{border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color .18s}
+.pc:hover{border-color:var(--teal)}
+.ph{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;background:var(--white)}
+.pw{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--teal-deep)}
+.pl{font-size:12px;color:var(--ink-muted);font-style:italic;margin-top:2px}
+.pchev{font-size:13px;color:var(--ink-muted);transition:transform .2s}
+.pc.open .pchev{transform:rotate(180deg)}
+.pb{display:none;padding:14px 20px 18px;background:var(--surface);border-top:1px solid var(--border)}
+.pc.open .pb{display:block}
+.pw-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pt-tag{font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 10px;border-radius:12px;background:var(--teal-pale);color:var(--teal-deep);border:1px solid var(--teal-light)}
+.pe{font-size:13px;color:var(--teal-dark);font-style:italic;padding:9px 13px;background:var(--white);border-radius:6px;border-left:2px solid var(--teal)}
+.pn{font-size:12px;color:var(--ink-muted);margin-top:9px}
+.audio-player{background:var(--ink);border-radius:14px;padding:22px 28px;display:flex;align-items:center;gap:20px;margin:20px 0}
+.apb{width:52px;height:52px;border-radius:50%;background:var(--teal);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+.apb:hover{background:var(--teal-light);transform:scale(1.05)}
+.apb svg{width:18px;height:18px;fill:#fff;margin-left:3px}
+.ai{flex:1;min-width:0}
+.at{color:#fff;font-size:15px;font-weight:400}
+.ae{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase}
+.abar{flex:2;min-width:100px}
+.ap{width:100%;height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-bottom:7px;cursor:pointer;position:relative}
+.af{height:100%;background:var(--teal);border-radius:2px;width:0%;transition:width .5s linear}
+.ats{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.4)}
+.tt-btn{display:flex;align-items:center;gap:8px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:14px;border:none;background:none;padding:0}
+.tr-body{display:none}
+.tr-body.open{display:block}
+.tr-line{margin-bottom:16px}
+.sp-name{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:4px}
+.sp-text{font-size:14px;line-height:1.8;color:var(--ink-soft);padding-left:14px;border-left:2px solid var(--border)}
+.hl{background:#fff3cd;padding:0 2px;border-radius:2px}
+.task-card{border:1px solid var(--border);border-radius:12px;padding:22px 26px;margin-top:18px}
+.t-label{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.t-badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:10px;background:var(--teal-pale);color:var(--teal-deep)}
+.t-bloom{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em}
+.tq{font-size:14px;color:var(--ink);margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.tq:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.qn{font-weight:500;color:var(--teal-dark);margin-right:5px}
+.ans-box{display:none;margin-top:10px}
+.ans-box.open{display:block}
+.ans-c{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:12px 16px;font-size:13px;color:var(--teal-dark);font-style:italic}
+.btn-ans{margin-top:8px;padding:5px 14px;border:1px solid var(--teal-light);border-radius:14px;background:var(--white);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;color:var(--teal-dark);transition:all .15s}
+.btn-ans:hover{background:var(--teal-pale)}
+.wb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;padding:14px;background:var(--teal-pale);border-radius:8px}
+.wc{font-family:'JetBrains Mono',monospace;font-size:12px;padding:5px 12px;background:var(--white);border:1px solid var(--teal-light);border-radius:12px;color:var(--teal-deep);cursor:pointer;transition:all .15s;user-select:none}
+.wc:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.wc.sel{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.fl{margin-bottom:14px;font-size:14.5px;line-height:2;color:var(--ink-soft)}
+.fb{display:inline-block;min-width:110px;border-bottom:2px solid var(--teal);color:var(--teal-dark);font-weight:500;padding:0 6px;text-align:center;cursor:pointer;margin:0 4px;transition:all .15s}
+.fb:hover{background:var(--teal-pale)}
+.fb.correct{border-color:var(--correct);color:#1a6040}
+.fb.wrong{border-color:var(--wrong);color:#a02020}
+.btn-check{margin-top:14px;padding:8px 22px;border:1px solid var(--teal);border-radius:18px;background:var(--white);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;cursor:pointer;color:var(--teal-dark);transition:all .15s}
+.btn-check:hover{background:var(--teal-pale)}
+.sc-tabs{display:flex;gap:8px;margin-bottom:18px}
+.sc-tab{flex:1;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--white);cursor:pointer;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);transition:all .18s}
+.sc-tab.active{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep)}
+.sc-cont{display:none}
+.sc-cont.active{display:block}
+.sc-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px 24px;margin-bottom:14px}
+.sc-sit{font-size:14px;color:var(--ink);line-height:1.65;margin-bottom:16px}
+.rounds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.rc{border:1px solid var(--border);border-radius:8px;padding:14px;background:var(--white)}
+.rl{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-muted);margin-bottom:5px}
+.rd{font-size:13px;color:var(--ink-soft);line-height:1.55}
+.lt{padding:12px 16px;background:var(--teal-pale);border-radius:8px}
+.lt-l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:8px}
+.lt-i{font-size:13px;color:var(--teal-deep);font-style:italic;margin-bottom:5px}
+.lt-i::before{content:'→ ';font-style:normal}
+.timer-blk{display:flex;align-items:center;gap:14px;padding:16px 22px;background:var(--ink);border-radius:10px}
+.td{font-family:'JetBrains Mono',monospace;font-size:30px;color:var(--teal);font-weight:500;min-width:72px}
+.tl{font-size:12px;color:rgba(255,255,255,.5);flex:1}
+.btn-t{padding:8px 18px;border-radius:16px;border:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;cursor:pointer;transition:all .15s}
+.btn-ts{background:var(--teal);color:#fff}
+.btn-ts:hover{background:var(--teal-light)}
+.btn-tr{background:rgba(255,255,255,.08);color:rgba(255,255,255,.6);margin-left:8px}
+.btn-tr:hover{background:rgba(255,255,255,.15)}
+.exit-s{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--ink);line-height:1.5;margin:24px 0 8px}
+.ei{width:100%;border:none;border-bottom:2px solid var(--teal);background:transparent;font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--teal-dark);padding:6px 0;outline:none;margin-bottom:4px;display:block}
+.ei::placeholder{color:var(--ink-muted);font-style:italic}
+.hw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.hw-card{border:1px solid var(--border);border-radius:10px;padding:20px;background:var(--white);position:relative}
+.hw-n{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:500;color:var(--teal-pale);position:absolute;top:12px;right:16px;line-height:1}
+.hw-t{font-weight:500;font-size:14px;color:var(--ink);margin-bottom:8px}
+.hw-d{font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:10px}
+.hw-e{font-size:12px;color:var(--teal-dark);font-style:italic;padding:8px 12px;background:var(--teal-pale);border-radius:6px}
+.hw-b{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em;margin-top:10px}
+.footer{text-align:center;padding:40px 0 60px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
+.footer span{color:var(--teal-dark)}
+@media(max-width:680px){h1{font-size:42px}.hero-inner,.wrap{padding:0 24px}.obj-grid,.prep-grid,.hw-grid,.rounds,.match-cols{grid-template-columns:1fr}.img-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="pb"></div>
+<nav>
+  <div class="nav-logo">EI at Work · B1</div>
+  <div class="nav-links">
+    <a class="nl" href="#s-obj">Objectives</a>
+    <a class="nl" href="#s-1">Warm-Up</a>
+    <a class="nl" href="#s-2">Matching</a>
+    <a class="nl" href="#s-3">Prepositions</a>
+    <a class="nl" href="#s-4">Podcast</a>
+    <a class="nl" href="#s-5">Role Play</a>
+    <a class="nl" href="#s-6">Exit + HW</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="geo g1"></div><div class="geo g2"></div><div class="geo g3"></div>
+  <div class="hero-inner">
+    <div class="lesson-tag">Interactive Lesson · B1 · 30 min</div>
+    <h1>Emotional<br>Intelligence<br><em>at Work</em></h1>
+    <div class="hero-sub">How to Stay Professional When People Are Annoying</div>
+    <div class="pills">
+      <span class="pill pt">B1</span><span class="pill pt">Speaking</span><span class="pill pt">Vocabulary</span><span class="pill pt">Listening</span><span class="pill pt">Grammar in Context</span><span class="pill pd">1-to-1 Format</span>
+    </div>
+    <div class="scroll-hint"><div class="scroll-arrow">↓</div>scroll to begin</div>
+  </div>
+</section>
+
+<div class="wrap">
+
+<section class="sec" id="s-obj">
+  <div class="sec-head"><span class="sn">Objectives</span><h2>By the end of this lesson, you will be able to</h2></div>
+  <div class="obj-grid">
+    <div class="oc"><div class="bd" style="background:#b8ddf0"></div><div><div class="ot">Name workplace emotions with precision — beyond "angry" or "stressed"</div><div class="ob">Remember → Understand</div></div></div>
+    <div class="oc"><div class="bd" style="background:#89c4be"></div><div><div class="ot">Use the correct preposition with each emotion adjective</div><div class="ob">Apply</div></div></div>
+    <div class="oc"><div class="bd" style="background:#c4a8e0"></div><div><div class="ot">Identify linking verbs and -ed/-ing patterns in authentic audio</div><div class="ob">Analyze</div></div></div>
+    <div class="oc"><div class="bd" style="background:#f4a480"></div><div><div class="ot">Respond to a difficult colleague professionally using today's language</div><div class="ob">Evaluate</div></div></div>
+    <div class="oc" style="grid-column:span 2"><div class="bd" style="background:#a8d488"></div><div><div class="ot">Produce a 3-day emotion journal entry using all structures from the lesson</div><div class="ob">Create → Transfer</div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="s-1">
+  <div class="sec-head"><span class="sn">Stage 1 · 0:00–0:05</span><h2>Look at the pictures. What do you see?</h2><span class="st">Remember</span></div>
+  <p style="font-size:14px;color:var(--ink-soft);margin-bottom:18px">Describe the emotions as precisely as you can. Your teacher notes all words.</p>
+  <div class="img-grid">
+    <div class="img-card"><img src="img-meeting.png" alt="tense meeting"><div class="img-cap">The team has been working on this project for weeks. Nothing is going right.</div></div>
+    <div class="img-card"><img src="img-phone.png" alt="stressed phone call"><div class="img-cap">She's been on hold for 40 minutes. The third person has just told her the wrong thing.</div></div>
+    <div class="img-card"><img src="img-office.png" alt="open-plan office"><div class="img-cap">It's Friday 7pm. Everyone is still at their desks. Again.</div></div>
+    <div class="img-card"><img src="img-presentation.png" alt="nervous presentation"><div class="img-cap">She's presenting to the board in 30 seconds. Her slides just stopped working.</div></div>
+    <div class="img-card"><img src="img-success.png" alt="team celebrating"><div class="img-cap">The product launched. The client said yes. It took 8 months.</div></div>
+    <div class="img-card"><img src="img-fedup.png" alt="fed up overwhelmed"><div class="img-cap">Her colleague changed the brief. For the fifth time this week.</div></div>
+  </div>
+  <div class="bridge"><div class="bl">Teacher Bridge</div><p>"You used 'angry' and 'stressed' — but there's a huge difference between feeling frustrated, furious, overwhelmed, or just fed up. In Emotional Intelligence, the first skill is naming exactly what you feel. Today we'll practise that — specifically at work, when people test your patience."</p></div>
+</section>
+
+<section class="sec" id="s-2">
+  <div class="sec-head"><span class="sn">Stage 2 · 0:05–0:10</span><h2>Match the situation to the precise emotion</h2><span class="st">Understand + Analyze</span></div>
+  <div class="mi">Read each situation. Choose the correct letter from the emotions list. Click a situation → then click the matching letter.</div>
+  <div class="match-cols">
+    <div>
+      <div class="mc-label">Situations</div>
+      <div id="situations"></div>
+    </div>
+    <div>
+      <div class="mc-label">Precise emotions</div>
+      <div id="emotions"></div>
+    </div>
+  </div>
+  <div class="mscore" id="mscore"></div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
+    <button class="btn-r" onclick="checkM()" style="background:var(--teal-deep);color:#fff;border-color:var(--teal-deep)">Check answers</button>
+    <button class="btn-r" onclick="resetM()">↺ Reset</button>
+  </div>
+  <div id="answer-key" style="display:none;margin-top:20px;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+    <div class="mc-label" style="margin-bottom:10px">Answer key</div>
+    <div id="key-content" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal-dark);line-height:2"></div>
+  </div>
+  <div class="bridge" style="margin-top:24px"><div class="bl">Key insight</div><p>Resentful = felt unfair, stays with you. Burned out = depletion over time, not one bad day. Fed up = limit reached after repetition. Embarrassed = others saw it. Guilty = you know it was wrong. The more precise the word — the more agency you have.</p></div>
+</section>
+
+<section class="sec" id="s-3">
+  <div class="sec-head"><span class="sn">Stage 2b · 0:10–0:13</span><h2>Prepositions with emotions</h2><span class="st">Understand</span></div>
+  <p style="font-size:14px;color:var(--ink-soft);margin-bottom:6px">Not a grammar rule — a mental association. Click each card to expand.</p>
+  <div class="prep-grid">
+    <div class="pc" onclick="tp(this)">
+      <div class="ph"><div><div class="pw">ABOUT</div><div class="pl">internal — what you think about at night</div></div><div class="pchev">▾</div></div>
+      <div class="pb">
+        <div class="pw-tags"><span class="pt-tag">stressed about</span><span class="pt-tag">worried about</span><span class="pt-tag">anxious about</span><span class="pt-tag">guilty about</span><span class="pt-tag">upset about</span></div>
+        <div class="pe">"I'm really anxious about the presentation tomorrow."</div>
+        <div class="pn">Your thoughts are directed at a situation. It's inside your head.</div>
+      </div>
+    </div>
+    <div class="pc" onclick="tp(this)">
+      <div class="ph"><div><div class="pw">WITH</div><div class="pl">relational — a person or outcome</div></div><div class="pchev">▾</div></div>
+      <div class="pb">
+        <div class="pw-tags"><span class="pt-tag">pleased with</span><span class="pt-tag">fed up with</span><span class="pt-tag">disappointed with</span><span class="pt-tag">satisfied with</span></div>
+        <div class="pe">"I'm really fed up with his attitude."</div>
+        <div class="pn">The object is a person or something they do. It's relational.</div>
+      </div>
+    </div>
+    <div class="pc" onclick="tp(this)">
+      <div class="ph"><div><div class="pw">AT</div><div class="pl">sharp reaction — a specific moment</div></div><div class="pchev">▾</div></div>
+      <div class="pb">
+        <div class="pw-tags"><span class="pt-tag">furious at</span><span class="pt-tag">shocked at</span><span class="pt-tag">amazed at</span><span class="pt-tag">irritated at</span></div>
+        <div class="pe">"She was absolutely furious at what he said in that meeting."</div>
+        <div class="pn">A specific moment triggered it. Precise and immediate.</div>
+      </div>
+    </div>
+    <div class="pc" onclick="tp(this)">
+      <div class="ph"><div><div class="pw">OF</div><div class="pl">fear, pride, shame — directed at an object</div></div><div class="pchev">▾</div></div>
+      <div class="pb">
+        <div class="pw-tags"><span class="pt-tag">afraid of</span><span class="pt-tag">ashamed of</span><span class="pt-tag">proud of</span><span class="pt-tag">tired of</span></div>
+        <div class="pe">"I'm proud of how I handled that situation."</div>
+        <div class="pn">Aimed at a person, a thing, or an action.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s-4">
+  <div class="sec-head"><span class="sn">Stage 3 · 0:13–0:21</span><h2>The Mindful Professional — Episode 12</h2><span class="st">Understand → Analyze</span></div>
+  <div class="audio-player">
+    <button class="apb" id="playBtn" onclick="toggleAudio()">
+      <svg id="playIco" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+    </button>
+    <div class="ai"><div class="at">The Mindful Professional</div><div class="ae">Episode 12 · EI at Work</div></div>
+    <div class="abar">
+      <div class="ap" onclick="seekA(event)"><div class="af" id="aFill"></div></div>
+      <div class="ats"><span id="aCur">0:00</span><span id="aTot">--:--</span></div>
+    </div>
+  </div>
+  <audio id="aEl" src="podcast.mp3" preload="metadata"></audio>
+  <p style="font-size:11px;color:var(--ink-muted);font-family:'JetBrains Mono',monospace;margin:-12px 0 20px;letter-spacing:.04em">→ Upload podcast.mp3 to the same GitHub folder as this file</p>
+
+  <button class="tt-btn" id="ttBtn" onclick="toggleTr()">▾ Show transcript</button>
+  <div class="tr-body" id="trBody">
+    <div class="tr-line"><div class="sp-name">Ellen</div><div class="sp-text">Hi everyone, welcome back to The Mindful Professional. I'm Ellen, and today I have a really exciting guest — James Barry, a psychologist who works with teams on emotional intelligence. Hi James!</div></div>
+    <div class="tr-line"><div class="sp-name">James</div><div class="sp-text">Hi Ellen, great to be here.</div></div>
+    <div class="tr-line"><div class="sp-name">Ellen</div><div class="sp-text">So James, let's get straight to it. A lot of people I know <span class="hl">seem frustrated</span> at work but they can't really explain why. Where do you start with that?</div></div>
+    <div class="tr-line"><div class="sp-name">James</div><div class="sp-text">That's such a common thing. People often say "I'm just stressed <strong>about</strong> everything" — but that's actually quite vague. The first step in EI is what we call labelling — being precise about what you feel. There's a huge difference between being <em>irritated</em> and being <em>resentful</em>, for example.</div></div>
+    <div class="tr-line"><div class="sp-name">Ellen</div><div class="sp-text">Can you give us an example from a real situation?</div></div>
+    <div class="tr-line"><div class="sp-name">James</div><div class="sp-text">Sure. Say a colleague takes credit for your idea. A lot of people just say "I'm annoyed." But when I ask them to go deeper, they realise they're actually furious <strong>at</strong> the injustice, and also disappointed <strong>with</strong> themselves for not speaking up. Two very different feelings — and they need two different responses.</div></div>
+    <div class="tr-line"><div class="sp-name">Ellen</div><div class="sp-text">That <span class="hl">sounds really exhausting</span> — carrying all that without knowing what it is.</div></div>
+    <div class="tr-line"><div class="sp-name">James</div><div class="sp-text">Exactly. And here's the thing — when you name it precisely, it actually loses some of its power. Research shows that labelling an emotion reduces its intensity. So "I'm resentful <strong>about</strong> not getting credit" — that's something you can work with. "I'm just angry" — that's a wall.</div></div>
+    <div class="tr-line"><div class="sp-name">Ellen</div><div class="sp-text">What about when someone is being genuinely annoying? Like, a colleague who <span class="hl">seems completely oblivious</span> to how their behaviour affects others?</div></div>
+    <div class="tr-line"><div class="sp-name">James</div><div class="sp-text">That's where the second skill comes in — separating the situation from yourself. Instead of "He's infuriating", try "I <span class="hl">feel frustrated</span> when he interrupts me." One puts the problem outside you. The other gives you agency. Big difference.</div></div>
+    <div class="tr-line"><div class="sp-name">Ellen</div><div class="sp-text">I <span class="hl">feel relieved</span> just hearing that — like there's actually something you can do.</div></div>
+    <div class="tr-line"><div class="sp-name">James</div><div class="sp-text">Exactly. EI isn't about suppressing emotions. It's about understanding them well enough to choose how you respond. Especially at work — you want to <span class="hl">stay calm</span>, but that doesn't mean staying silent.</div></div>
+    <div class="tr-line"><div class="sp-name">Ellen</div><div class="sp-text">James, this has been so helpful. Thank you for being here.</div></div>
+    <div class="tr-line"><div class="sp-name">James</div><div class="sp-text">My pleasure, Ellen.</div></div>
+    <p style="font-size:11px;color:var(--ink-muted);margin-top:10px;font-family:'JetBrains Mono',monospace">Highlighted phrases = linking verbs + -ed/-ing patterns. Find them in Tasks B &amp; C below.</p>
+  </div>
+
+  <div class="task-card" style="margin-top:24px">
+    <div class="t-label"><span class="t-badge">Task A</span><span class="t-bloom">Understand · While listening</span></div>
+    <div class="tq"><span class="qn">1.</span>What two emotions does James say people confuse with just "annoyed"?<br><button class="btn-ans" onclick="ta('a1')">Show answer</button><div class="ans-box" id="a1"><div class="ans-c">Furious (at the injustice) and disappointed (with themselves for not speaking up).</div></div></div>
+    <div class="tq"><span class="qn">2.</span>What does James say happens when you name an emotion precisely?<br><button class="btn-ans" onclick="ta('a2')">Show answer</button><div class="ans-box" id="a2"><div class="ans-c">It loses some of its power — labelling an emotion reduces its intensity.</div></div></div>
+    <div class="tq"><span class="qn">3.</span>Difference between "He's infuriating" and "I feel frustrated when he interrupts me"?<br><button class="btn-ans" onclick="ta('a3')">Show answer</button><div class="ans-box" id="a3"><div class="ans-c">The first puts the problem outside you (no agency). The second gives you agency — you own the feeling and can choose your response.</div></div></div>
+  </div>
+
+  <div class="task-card">
+    <div class="t-label"><span class="t-badge">Task B</span><span class="t-bloom">Analyze · Linking verbs</span></div>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:14px">Find 5 linking verbs in the transcript (highlighted in yellow). What pattern follows each one?</p>
+    <div class="tq"><span class="qn">1.</span>"...people seem <strong>frustrated</strong>..."<br><button class="btn-ans" onclick="ta('b1')">Show answer</button><div class="ans-box" id="b1"><div class="ans-c">seem + adjective. Describes how the subject appears to others.</div></div></div>
+    <div class="tq"><span class="qn">2.</span>"That sounds really <strong>exhausting</strong>..."<br><button class="btn-ans" onclick="ta('b2')">Show answer</button><div class="ans-box" id="b2"><div class="ans-c">sound + adjective (-ing). The situation is the source. -ing = causes the feeling.</div></div></div>
+    <div class="tq"><span class="qn">3.</span>"I feel <strong>frustrated</strong> when he interrupts me."<br><button class="btn-ans" onclick="ta('b3')">Show answer</button><div class="ans-box" id="b3"><div class="ans-c">feel + adjective (-ed). The person is affected. -ed = receives the feeling.</div></div></div>
+    <div class="tq"><span class="qn">4.</span>"I feel <strong>relieved</strong> just hearing that."<br><button class="btn-ans" onclick="ta('b4')">Show answer</button><div class="ans-box" id="b4"><div class="ans-c">feel + adjective (-ed). The person has been positively affected by the information.</div></div></div>
+    <div class="tq"><span class="qn">5.</span>"...you want to stay <strong>calm</strong>..."<br><button class="btn-ans" onclick="ta('b5')">Show answer</button><div class="ans-box" id="b5"><div class="ans-c">stay + adjective. Means to maintain a state. Pattern: stay + adjective.</div></div></div>
+  </div>
+
+  <div class="task-card">
+    <div class="t-label"><span class="t-badge">Task C</span><span class="t-bloom">Analyze · -ed / -ing</span></div>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:14px">For each — is this about the <strong>person</strong> (who feels it) or the <strong>situation</strong> (what causes it)?</p>
+    <div class="tq"><span class="qn">1.</span>"That sounds really <strong>exhausting</strong>" — person or situation?<br><button class="btn-ans" onclick="ta('c1')">Show answer</button><div class="ans-box" id="c1"><div class="ans-c">Situation. -ing = the source of the feeling. The carrying of unexplained emotion is exhausting.</div></div></div>
+    <div class="tq"><span class="qn">2.</span>"I feel <strong>exhausted</strong>" — person or situation?<br><button class="btn-ans" onclick="ta('c2')">Show answer</button><div class="ans-box" id="c2"><div class="ans-c">Person. -ed = the receiver of the feeling. The person has been affected by the situation.</div></div></div>
+    <div class="tq" style="border-bottom:none"><span class="qn">3.</span>Now write 2 sentences about a workplace situation — one with -ed, one with -ing.</div>
+  </div>
+
+  <div class="task-card">
+    <div class="t-label"><span class="t-badge">Task D</span><span class="t-bloom">Apply · Response expressions</span></div>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:16px">Click a word from the bank → click the gap to fill it.</p>
+    <div class="wb" id="wbank">
+      <span class="wc" onclick="selW(this)">Congratulations</span>
+      <span class="wc" onclick="selW(this)">Oh no</span>
+      <span class="wc" onclick="selW(this)">a shame</span>
+      <span class="wc" onclick="selW(this)">a relief</span>
+      <span class="wc" onclick="selW(this)">Wow</span>
+      <span class="wc" onclick="selW(this)">a pain</span>
+    </div>
+    <div class="fl">1. "I finally got the promotion!" — "<span class="fb" data-ans="Congratulations" onclick="fillB(this)">___</span>! You really deserved it."</div>
+    <div class="fl">2. "My presentation crashed in front of the CEO." — "<span class="fb" data-ans="Oh no" onclick="fillB(this)">___</span>. That must have been awful."</div>
+    <div class="fl">3. "He didn't get the contract." — "That's <span class="fb" data-ans="a shame" onclick="fillB(this)">___</span>. He worked so hard."</div>
+    <div class="fl">4. "The deadline was moved to next month." — "Oh, that's <span class="fb" data-ans="a relief" onclick="fillB(this)">___</span>. I was really stressed."</div>
+    <div class="fl">5. "She managed 14 projects at once." — "<span class="fb" data-ans="Wow" onclick="fillB(this)">___</span>. How does she do it?"</div>
+    <div class="fl">6. "He keeps changing requirements every week." — "That's such <span class="fb" data-ans="a pain" onclick="fillB(this)">___</span>. How do you manage?"</div>
+    <button class="btn-check" onclick="checkB()">Check answers</button>
+  </div>
+</section>
+
+<section class="sec" id="s-5">
+  <div class="sec-head"><span class="sn">Stage 4 · 0:21–0:28</span><h2>Role play: the real test</h2><span class="st">Apply → Evaluate</span></div>
+  <p style="font-size:14px;color:var(--ink-soft);margin-bottom:22px">Teacher plays the difficult colleague. React without EI tools first — then replay using today's language.</p>
+  <div class="sc-tabs">
+    <button class="sc-tab active" onclick="swSc(0)">Scenario A</button>
+    <button class="sc-tab" onclick="swSc(1)">Scenario B</button>
+    <button class="sc-tab" onclick="swSc(2)">Scenario C</button>
+  </div>
+  <div class="sc-cont active" id="sc0">
+    <div class="sc-card">
+      <div class="sc-sit">Your colleague is late to your meeting again. No apology. No eye contact. They just sit down and start talking.</div>
+      <div class="rounds">
+        <div class="rc"><div class="rl">Round 1 — No EI tools</div><div class="rd">React naturally. Don't filter yourself.</div></div>
+        <div class="rc" style="border-color:var(--teal-light)"><div class="rl">Round 2 — With EI language</div><div class="rd">Precise emotion + preposition + linking verb + -ed/-ing.</div></div>
+      </div>
+      <div class="lt"><div class="lt-l">Target language</div><div class="lt-i">"You seem completely oblivious to how this affects the team."</div><div class="lt-i">"I feel irritated at the lack of acknowledgment."</div><div class="lt-i">"These meetings are getting really exhausting to manage."</div></div>
+    </div>
+    <div class="timer-blk"><div class="td" id="t0">3:00</div><div class="tl">3 minutes per round</div><button class="btn-t btn-ts" id="tb0" onclick="startT(0)">Start Round 1</button><button class="btn-t btn-tr" onclick="resetT(0)">Reset</button></div>
+  </div>
+  <div class="sc-cont" id="sc1">
+    <div class="sc-card">
+      <div class="sc-sit">Your colleague interrupts you in front of a client and finishes your sentence — incorrectly.</div>
+      <div class="rounds">
+        <div class="rc"><div class="rl">Round 1 — No EI tools</div><div class="rd">React naturally. Don't filter yourself.</div></div>
+        <div class="rc" style="border-color:var(--teal-light)"><div class="rl">Round 2 — With EI language</div><div class="rd">Precise emotion + preposition + linking verb.</div></div>
+      </div>
+      <div class="lt"><div class="lt-l">Target language</div><div class="lt-i">"I felt really undermined by what just happened."</div><div class="lt-i">"I'm embarrassed about the impression that gave the client."</div><div class="lt-i">"That situation felt completely out of control."</div></div>
+    </div>
+    <div class="timer-blk"><div class="td" id="t1">3:00</div><div class="tl">3 minutes per round</div><button class="btn-t btn-ts" id="tb1" onclick="startT(1)">Start Round 1</button><button class="btn-t btn-tr" onclick="resetT(1)">Reset</button></div>
+  </div>
+  <div class="sc-cont" id="sc2">
+    <div class="sc-card">
+      <div class="sc-sit">The same colleague offloads their complaints onto you every single day. This has been going on for a month.</div>
+      <div class="rounds">
+        <div class="rc"><div class="rl">Round 1 — No EI tools</div><div class="rd">React naturally. Don't filter yourself.</div></div>
+        <div class="rc" style="border-color:var(--teal-light)"><div class="rl">Round 2 — With EI language</div><div class="rd">Precise emotion + preposition + -ed/-ing.</div></div>
+      </div>
+      <div class="lt"><div class="lt-l">Target language</div><div class="lt-i">"These conversations feel really one-sided."</div><div class="lt-i">"I feel drained after we talk. It's becoming exhausting."</div><div class="lt-i">"I'm tired of being the only one who listens."</div></div>
+    </div>
+    <div class="timer-blk"><div class="td" id="t2">3:00</div><div class="tl">3 minutes per round</div><button class="btn-t btn-ts" id="tb2" onclick="startT(2)">Start Round 1</button><button class="btn-t btn-tr" onclick="resetT(2)">Reset</button></div>
+  </div>
+  <div class="bridge" style="margin-top:22px"><div class="bl">Debrief after each replay</div><p>"What changed between Round 1 and Round 2? Which words gave you more control? What did you feel in your body when you used the precise word?"</p></div>
+</section>
+
+<section class="sec" id="s-6">
+  <div class="sec-head"><span class="sn">Stage 5 · 0:28–0:30</span><h2>Exit ticket</h2><span class="st">Evaluate + Create</span></div>
+  <p style="font-size:14px;color:var(--ink-soft)">Complete this sentence out loud — then type it below.</p>
+  <div class="exit-s">"Before today I would say</div>
+  <input class="ei" placeholder="...what you used to say...">
+  <div class="exit-s">but now I can say</div>
+  <input class="ei" placeholder="...your precise word + preposition...">
+  <div class="exit-s">because</div>
+  <input class="ei" placeholder="...your reason...">
+
+  <div style="margin-top:60px">
+    <div class="sec-head"><span class="sn">Homework</span><h2>Three ways to keep going</h2></div>
+    <div class="hw-grid">
+      <div class="hw-card"><div class="hw-n">01</div><div class="hw-t">Emotion Journal</div><div class="hw-d">3 days. Each day: one situation, one precise word, one preposition, one -ed or -ing form.</div><div class="hw-e">"I felt resentful about the meeting. The whole dynamic was really draining."</div><div class="hw-b">Create → Transfer</div></div>
+      <div class="hw-card"><div class="hw-n">02</div><div class="hw-t">Upgrade Your Vocab</div><div class="hw-d">Take one base word: angry / stressed / disappointed. Find 3 precise synonyms + one workplace sentence each with correct preposition.</div><div class="hw-e">"I was furious at the way the decision was made."</div><div class="hw-b">Analyze → Apply</div></div>
+      <div class="hw-card"><div class="hw-n">03</div><div class="hw-t">Notice &amp; Catch</div><div class="hw-d">In a podcast, series, or real conversation: catch one linking verb + emotion. Write the full phrase exactly as heard. Bring next lesson.</div><div class="hw-e">seem / sound / feel / stay + adjective or like / as if</div><div class="hw-b">Remember → Transfer</div></div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="footer">Lesson design: <span>Valentyna Hordiienko</span> · Senior Learning Experience Designer<br>Bloom's Taxonomy · Lexical Approach · Kirkpatrick L1–L3</div>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const p=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  document.getElementById('pb').style.width=p+'%';
+});
+
+function tp(c){c.classList.toggle('open')}
+function ta(id){document.getElementById(id).classList.toggle('open')}
+
+const md=[
+  {s:"Your colleague takes credit for your idea in a meeting.",e:"furious / resentful",id:1},
+  {s:"You've been working 12-hour days for two weeks.",e:"exhausted / burned out",id:2},
+  {s:"Your boss keeps changing the deadline.",e:"frustrated / fed up",id:3},
+  {s:"You made a mistake in front of the whole team.",e:"embarrassed / guilty",id:4},
+  {s:"A colleague is always late to meetings you organise.",e:"irritated / fed up",id:5},
+  {s:"You got passed over for a promotion.",e:"disappointed / upset",id:6},
+  {s:"You're presenting to senior management tomorrow.",e:"anxious / nervous",id:7},
+  {s:"Your project finally launched successfully.",e:"relieved / proud",id:8}
+];
+const letters='ABCDEFGH'.split('');
+let shuffled=[],selSitId=null,userAnswers={};
+
+function buildM(){
+  shuffled=[...md].sort(()=>Math.random()-.5);
+  selSitId=null;userAnswers={};
+  const sc=document.getElementById('situations'),ec=document.getElementById('emotions');
+  sc.innerHTML='';ec.innerHTML='';
+  document.getElementById('mscore').textContent='';
+  document.getElementById('answer-key').style.display='none';
+
+  md.forEach((it,i)=>{
+    const d=document.createElement('div');d.className='m-item';d.dataset.id=it.id;
+    d.innerHTML='<span class="mn">'+(i+1)+'.</span><span class="sit-text">'+it.s+'</span><span class="sit-ans" id="ans-'+it.id+'" style="font-family:\'JetBrains Mono\',monospace;font-size:13px;color:var(--teal-dark);margin-left:auto;padding-left:12px;flex-shrink:0"></span>';
+    d.onclick=()=>selS(d,it.id);sc.appendChild(d);
+  });
+
+  shuffled.forEach((it,i)=>{
+    const d=document.createElement('div');d.className='m-item';d.dataset.id=it.id;
+    d.innerHTML='<span class="mn" style="font-size:13px;font-weight:500;color:var(--teal-dark);min-width:18px">'+letters[i]+'</span>'+it.e;
+    d.onclick=()=>selE(d,it.id,letters[i]);ec.appendChild(d);
+  });
+}
+
+function selS(el,id){
+  document.querySelectorAll('#situations .m-item').forEach(i=>{i.classList.remove('selected');});
+  el.classList.add('selected');selSitId=id;
+}
+
+function selE(el,letterId,letter){
+  if(!selSitId)return;
+  userAnswers[selSitId]=letter;
+  document.getElementById('ans-'+selSitId).textContent='→ '+letter;
+  document.querySelectorAll('#situations .m-item').forEach(i=>i.classList.remove('selected'));
+  selSitId=null;
+}
+
+function checkM(){
+  let correct=0;
+  md.forEach(it=>{
+    const sitEl=document.querySelector('#situations .m-item[data-id="'+it.id+'"]');
+    const userLetter=userAnswers[it.id];
+    if(!userLetter){sitEl.style.borderColor='var(--wrong)';return;}
+    const correctIdx=shuffled.findIndex(s=>s.id===it.id);
+    const correctLetter=letters[correctIdx];
+    const ansEl=document.getElementById('ans-'+it.id);
+    if(userLetter===correctLetter){
+      sitEl.style.borderColor='var(--correct)';sitEl.style.background='#f0faf5';
+      ansEl.style.color='var(--correct)';correct++;
+    } else {
+      sitEl.style.borderColor='var(--wrong)';sitEl.style.background='#fdf2f2';
+      ansEl.style.color='var(--wrong)';
+      ansEl.textContent='→ '+userLetter+' ✗';
+    }
+  });
+  document.getElementById('mscore').textContent=correct+' / '+md.length+' correct';
+  if(correct===md.length){
+    document.getElementById('mscore').textContent='✓ Perfect! All correct.';
+    document.getElementById('answer-key').style.display='none';
+  } else {
+    document.getElementById('answer-key').style.display='block';
+    const keyLines=md.map(it=>{
+      const idx=shuffled.findIndex(s=>s.id===it.id);
+      return (md.indexOf(it)+1)+'. → '+letters[idx]+'  ('+it.e+')';
+    });
+    document.getElementById('key-content').innerHTML=keyLines.join('<br>');
+  }
+}
+
+function resetM(){selSitId=null;userAnswers={};buildM();}
+
+const aEl=document.getElementById('aEl');let isP=false;
+aEl.addEventListener('timeupdate',()=>{
+  if(!aEl.duration)return;
+  document.getElementById('aFill').style.width=(aEl.currentTime/aEl.duration*100)+'%';
+  document.getElementById('aCur').textContent=ft(aEl.currentTime);
+});
+aEl.addEventListener('loadedmetadata',()=>{document.getElementById('aTot').textContent=ft(aEl.duration);});
+aEl.addEventListener('ended',()=>{isP=false;document.getElementById('playIco').innerHTML='<polygon points="5,3 19,12 5,21"/>';});
+function toggleAudio(){
+  if(isP){aEl.pause();document.getElementById('playIco').innerHTML='<polygon points="5,3 19,12 5,21"/>';}
+  else{aEl.play().catch(()=>{});document.getElementById('playIco').innerHTML='<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';}
+  isP=!isP;
+}
+function seekA(e){
+  if(!aEl.duration)return;
+  const r=e.currentTarget.getBoundingClientRect();
+  aEl.currentTime=(e.clientX-r.left)/r.width*aEl.duration;
+}
+function ft(s){const m=Math.floor(s/60),sc=Math.floor(s%60);return m+':'+sc.toString().padStart(2,'0');}
+
+function toggleTr(){
+  const b=document.getElementById('trBody'),btn=document.getElementById('ttBtn');
+  b.classList.toggle('open');
+  btn.textContent=b.classList.contains('open')?'▴ Hide transcript':'▾ Show transcript';
+}
+
+let selWord=null;
+function selW(el){
+  document.querySelectorAll('.wc').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');selWord=el.textContent;
+}
+function fillB(el){
+  if(!selWord)return;
+  el.textContent=selWord;el.dataset.filled=selWord;
+  selWord=null;document.querySelectorAll('.wc').forEach(c=>c.classList.remove('sel'));
+}
+function checkB(){
+  document.querySelectorAll('.fb').forEach(b=>{
+    if(!b.dataset.filled)return;
+    b.classList.remove('correct','wrong');
+    b.classList.add(b.dataset.filled===b.dataset.ans?'correct':'wrong');
+  });
+}
+
+const ts=[{s:180,r:false,iv:null},{s:180,r:false,iv:null},{s:180,r:false,iv:null}];
+function startT(i){
+  const t=ts[i],btn=document.getElementById('tb'+i);
+  if(t.r){clearInterval(t.iv);t.r=false;btn.textContent='Resume';return;}
+  t.r=true;btn.textContent='Pause';
+  t.iv=setInterval(()=>{
+    if(t.s<=0){clearInterval(t.iv);t.r=false;document.getElementById('t'+i).textContent='Done!';btn.textContent='Done';return;}
+    t.s--;const m=Math.floor(t.s/60),s=t.s%60;
+    document.getElementById('t'+i).textContent=m+':'+s.toString().padStart(2,'0');
+  },1000);
+}
+function resetT(i){
+  clearInterval(ts[i].iv);ts[i]={s:180,r:false,iv:null};
+  document.getElementById('t'+i).textContent='3:00';
+  document.getElementById('tb'+i).textContent='Start Round 1';
+}
+function swSc(i){
+  document.querySelectorAll('.sc-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  document.querySelectorAll('.sc-cont').forEach((c,j)=>c.classList.toggle('active',j===i));
+}
+
+buildM();
+</script>
+</body>
+</html>
