@@ -1,0 +1,160 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#143f36"><title>Святвечер • Покупки</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f8f6ef;color:#193f35;max-width:740px;font:16px/1.4 system-ui;padding-bottom:60px}header{background:#143f36;padding:22px 18px 18px;color:#fff9ec;position:relative}h1{font:40px Georgia;margin:4px 0 14px}header small{color:#f4cd92;letter-spacing:2px;font-size:11px}svg{position:absolute;top:0;right:5px;width:min(34%,145px)}button,input{font:inherit;color:inherit}button,label,summary{cursor:pointer;touch-action:manipulation}button{border:0;background:none;padding:0}#sync{font-size:12px;color:#d5ede2;padding:5px 0}#sync.bad{color:#ffd38d}#count{font-size:14px}.flex,nav{display:flex;justify-content:space-between;align-items:center;gap:6px}#track{margin-top:8px;height:7px;background:#ffffff37;border-radius:10px}#bar{background:#f9bf72;border-radius:10px;height:100%;transition:width .2s}nav button,#filters button{height:47px;flex:1;font-weight:600;font-size:14px;color:#55695f}nav button.sel{border-bottom:3px solid #215c49;color:#123e33}#tools{padding:12px;position:sticky;top:0;background:#f8f6eff5;z-index:1}#find,dialog input{min-width:0;width:100%;border:1px solid #d5ded6;border-radius:13px;padding:11px 13px}#add,.primary{background:#155344;color:white;border-radius:13px;font-size:14px;padding:13px;white-space:nowrap}#filters{margin-top:10px}#filters button{border:1px solid #d7dfd5;border-radius:24px;height:39px}#filters .sel{background:#dcebe0;color:#154935;border-color:#9cbfa7}details{margin:0 12px 15px;background:white;border-radius:17px;border:1px solid #dde4da;overflow:hidden}summary{display:flex;gap:7px;align-items:center;font:bold 17px Georgia;list-style:none;padding:16px 14px;background:#e9efe6}summary::-webkit-details-marker{display:none}summary span{font:600 13px system-ui;margin-left:auto;white-space:nowrap}summary:after{content:'＋';font:14px system-ui}details[open] summary:after{content:'−'}.item{display:flex;border-top:1px solid #e6ebe4}.item label{display:flex;gap:10px;align-items:center;min-width:0;flex:1;padding:14px 0 14px 12px;overflow-wrap:anywhere}input[type=checkbox]{margin:0;appearance:none;width:25px;height:25px;border:1.6px solid #92a99d;border-radius:8px;flex:none;display:grid;place-items:center}input:checked{background:#22705a;border-color:#22705a}input:checked:after{content:'✓';color:white;font:bold 17px system-ui}.txt{flex:1}.name{font-weight:620;font-size:15px}.sub{display:block;color:#62766c;font-size:13px;margin-top:3px}.qty{font-size:13px;font-weight:650;max-width:33%;text-align:right;color:#875328}.done .name,.done .qty{text-decoration:line-through;color:#75857c}.edit{width:36px;color:#587068;font-size:15px}.task label{padding-right:12px}.task .name{font-weight:450}footer,#empty{text-align:center;color:#556b62;font-size:14px;padding:18px}footer button{color:#184b3f;text-decoration:underline;font-weight:bold;padding:10px}dialog{border:none;border-radius:22px;color:inherit;width:min(92%,430px);padding:20px}dialog::backdrop{background:#10292280}dialog input{margin:5px 0 17px}h2{font:26px Georgia;margin:0 0 15px}#remove{color:#973526}#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#153f35;color:white;width:max-content;max-width:90vw;padding:13px 17px;border-radius:14px;z-index:4}#undo{margin-left:14px;color:#ffda9e;font-weight:bold}ol{padding:0 26px 0 50px}li{padding:9px 6px}li::marker{color:#9a5826;font-weight:bold}[hidden]{display:none!important}@media(min-width:780px){header{border-radius:22px;margin-top:22px;padding:28px}}@media(max-width:360px){h1{font-size:33px}#filters button{font-size:12px}}
+</style>
+<header><svg viewBox="0 0 160 118" aria-hidden="true"><g stroke="#dfa966"><path d="M38 0V44M103 0V58"/></g><path fill="#669675" d="M160 0H49L76 8L61 14L99 11L77 24L117 15L104 35L138 15L124 49L144 29L140 70L160 31Z"/><g fill="#efc282"><rect x="32" y="32" width="12" height="10" rx="3"/><rect x="97" y="51" width="12" height="9" rx="3"/></g><circle cx="38" cy="61" r="23" fill="#c64a39"/><path d="M16 56L23 62L30 55L38 62L46 55L53 62L60 56M18 71Q38 77 58 71" fill="none" stroke="#ffe1ac" stroke-width="3"/><circle cx="103" cy="80" r="23" fill="#e9a34f"/><ellipse cx="103" cy="80" rx="11" ry="22" fill="none" stroke="#ffe3aa" stroke-width="3"/><text x="5" y="29" fill="#f7d49b">✦</text><text x="63" y="89" fill="#f7d49b">✦</text></svg>
+<small>24 ДЕКАБРЯ · 6 ЧЕЛОВЕК</small><h1>Святвечер</h1><div class="flex"><b id="count"></b><button id="sync" aria-live="polite">Подключение…</button></div><div id="track"><div id="bar"></div></div></header>
+<nav><button>Покупки</button><button>Подготовка</button><button>Меню</button></nav>
+<section id="tools"><div class="flex"><input type="search" placeholder="Найти продукт или блюдо" aria-label="Поиск" id="find"><button id="add">＋ Добавить</button></div><div class="flex" id="filters"><button>Все</button><button>Осталось</button><button>Куплено</button></div></section>
+<main></main><div id="empty" hidden></div>
+<footer><button id="copy">Скопировать личную ссылку</button><br>Открой эту ссылку на другом устройстве, чтобы увидеть свои отметки. У всех, кто её получит, будет доступ к изменениям.</footer>
+<dialog><form><h2>Продукт</h2><label>Название<input id="name" maxlength="100" required></label><label>Количество<input id="qty" maxlength="45" placeholder="Например, 300 г"></label><div class="flex"><button type="button" id="remove">Удалить</button><button type="button" id="cancel">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
+<div hidden id="msg"><span></span><button id="undo">Отменить</button></div>
+<script>
+const raw=`#Мясо, рыба и морепродукты
+Говяжья вырезка|1–1,2 кг|Цельный кусок для Веллингтона
+Прошутто|150–200 г|Веллингтон
+Креветки в панцире|600 г|Без головы, для салата
+Икра|90–100 г|6 брускетт
+#Овощи, грибы и зелень
+Картофель|1,2–1,5 кг|Мамин гарнир
+Шампиньоны|500–600 г|Начинка Веллингтона
+Помидоры|700 г|Брускетты и греческий салат
+Огурцы|2–3 шт.|Греческий салат
+Сладкий перец|1 шт.|Греческий салат
+Красный лук|1 шт.|Греческий салат
+Свёкла|500–600 г|Салат из свёклы
+Чеснок|1 головка|Брускетты, грибы, свёкла
+Базилик|1 пучок|Брускетты с помидорами
+Тимьян|1 пучок|Груши и Веллингтон
+Руккола|100–125 г|Салат с креветками, по желанию
+Помидоры черри|200 г|Салат с креветками, по желанию
+#Фрукты
+Спелые плотные груши|3 шт.|6 запечённых половинок
+Мандарины|4–5 шт.|Глинтвейн
+Авокадо|1–2 шт.|Салат с креветками, по желанию
+Лимон|1 шт.|Заправка для креветок
+#Хлеб и замороженное тесто
+Багет|1 большой|12 брускетт
+Слоёное тесто|500–600 г|Веллингтон
+#Молочные продукты и яйца
+Горгонзола Dolce|120–150 г|Груши
+Фета|150–200 г|Греческий салат
+Сливочное масло|200 г|Брускетты, грибы, эклеры
+Молоко|1 л|Тесто и заварной крем
+Сливки 30–35 %|200 мл|Шоколадный ганаш
+Яйца|10 шт.|Эклеры и Веллингтон
+#Крупы, орехи и сухофрукты
+Пшеница для кутьи|200 г|Кутья
+Пищевой мак|100 г|Кутья
+Грецкие орехи, ядра|200 г|Кутья, груши и свёкла
+Смесь для узвара|300–400 г|Около 3 л узвара
+Мёд|250 г|Кутья, груши и напитки
+#Выпечка и шоколад
+Пшеничная мука|200 г|Эклеры, раскатка теста
+Кукурузный крахмал|50 г|Заварной крем
+Сахар|150–200 г|Крем и глинтвейн
+Ванильный сахар|1 пакетик|Заварной крем
+Тёмный шоколад|150 г|Ганаш
+#Заправки, специи и напитки
+Маслины|1 банка|Греческий салат
+Оливковое масло|150 мл|Салаты, хлеб и мясо
+Дижонская горчица|1 баночка|Веллингтон
+Майонез|100 г|По желанию, к свёкле
+Соль, перец, орегано|Проверить дома|Горячее и салаты
+Специи для глинтвейна|1 пакетик|Корица, гвоздика, бадьян
+Красное сухое вино|2 × 750 мл|Глинтвейн
+#Вторник, 22 декабря
+Почистить креветки, удалить кишечную вену и заморозить.
+Разделить орехи для кутьи и груш.
+Подготовить сухофрукты для узвара и специи для глинтвейна.
+#Среда, 23 декабря
+Утром замочить пшеницу в холодильнике.
+Поставить вариться свёклу и узвар в разных кастрюлях.
+Пока варится свёкла, приготовить тесто и отсадить эклеры.
+Пока пекутся эклеры, сварить крем, остудить и убрать в холодильник.
+Остудить эклеры, сложить в контейнер. Процедить узвар.
+Приготовить грибную начинку для Веллингтона и убрать в холодильник.
+Вечером сварить пшеницу, параллельно подготовить мак.
+Переложить креветки и слоёное тесто в холодильник.
+#24 декабря · Утро
+Собрать кутью и салат из свёклы.
+Приготовить и охладить сырые креветки. Готовые оставить в холодильнике.
+Наполнить эклеры кремом.
+Покрыть эклеры шоколадным ганашем и убрать в холодильник.
+Сделать заправки, вымыть и обсушить овощи и зелень.
+Накрыть стол.
+#24 декабря · После обеда
+Оставить время на отдых и сборы.
+Мама готовит картофель. Договориться, чтобы к 17:00 духовка была свободна.
+Подготовить вырезку, грибы, прошутто и тесто. Собрать Веллингтон по рецепту.
+Нарезать хлеб, подготовить мандарины и специи.
+#24 декабря · Перед ужином
+В 17:00 поставить груши в духовку. Подсушить хлеб и собрать салат с креветками.
+Допечь груши с горгонзолой и орехами. Добавить мёд и тимьян. Разогреть духовку для Веллингтона.
+Нагреть глинтвейн, нарезать греческий салат и заправить салаты.
+Собрать брускетты обоих видов.
+Поставить Веллингтон в духовку с расчётом на подачу в 19:00. Оставить 15 минут на отдых мяса.
+В 18:00 подать кутью, закуски, салаты, узвар и глинтвейн.
+К 19:00 нарезать Веллингтон, подать с картофелем.
+Достать эклеры к десерту.`;
+const menu=['Брускетты с икрой','Брускетты с помидорами и базиликом','Груши с горгонзолой Dolce, орехами, мёдом и тимьяном','Греческий салат','Салат из свёклы','Салат с креветками','Биф Веллингтон','Картофель по маминому рецепту','Кутья','Мандариновый глинтвейн','Узвар','Эклеры с заварным кремом и шоколадным ганашем'];
+const $=s=>document.querySelector(s),main=$('main'),find=$('#find'),dialog=$('dialog'),sync=$('#sync'),base={},groups=[[],[]];
+let i=0,g;
+for(const x of raw.split('\n')){if(x.startsWith('#')){g=[x.slice(1),[]];groups[+(i>=45)].push(g)}else{let [title,qty='',note='']=x.split('|');base[++i]={title,qty,note,done:false};g[1].push(i)}}
+const extra=Array.from({length:21},(_,n)=>75+n);groups[0].unshift(['Мои дополнения',extra]);
+const get=k=>{try{return localStorage.getItem(k)}catch{}}, valid=k=>/^[0-9a-f]{48}$/.test(k);
+let key=location.hash.slice(1);if(!valid(key))key=get('eve26.key');if(!valid(key))key=Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('');
+try{localStorage.setItem('eve26.key',key)}catch{}
+history.replaceState(null,'','#'+key);onhashchange=()=>location.reload();
+const ns='eve26.'+key;
+let {state={},pending={}}=JSON.parse(get(ns)||'{}'),tab=0,f=0,busy=false,timer,editing,local=true;
+const val=id=>({...base[id],...state[id]}),collapsed=new Set();
+function cache(){try{localStorage.setItem(ns,JSON.stringify({state,pending}));local=true}catch{local=false}}
+function node(parent,tag,text,cls){let e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.append(e);return e}
+function norm(s){return s.toLowerCase().replaceAll('ё','е').trim()}
+function buttons(s,n,fn){document.querySelectorAll(s).forEach((e,k)=>{e.classList.toggle('sel',k===n);e.setAttribute('aria-pressed',k===n);e.onclick=()=>fn(k)})}
+function render(){
+ buttons('nav button',tab,k=>{tab=k;f=0;find.value='';render();scrollTo(0,0)});
+ buttons('#filters button',f,k=>{f=k;render();scrollTo(0,0)});
+ $('#filters').lastElementChild.textContent=tab?'Готово':'Куплено';$('#tools').hidden=tab===2;$('#add').hidden=!!tab;find.placeholder=tab?'Найти задачу':'Найти продукт или блюдо';
+ main.replaceChildren();let total=0,done=0;const query=norm(find.value);
+ if(tab===2){const ol=node(main,'ol');for(const name of menu)node(ol,'li',name)}
+ for(const [name,ids] of groups[tab===1?1:0]){
+ let all=ids.filter(id=>val(id).title),checked=all.filter(id=>val(id).done).length;total+=all.length;done+=checked;if(tab===2)continue;
+ let matches=all.filter(id=>{let a=val(id);return (!f||!!a.done===(f===2))&&norm([a.title,a.note,a.qty,name].join(' ')).includes(query)});
+ if(!matches.length)continue;
+ let box=node(main,'details');box.open=!!query||!collapsed.has(name);box.ontoggle=()=>{if(box.isConnected&&!query)box.open?collapsed.delete(name):collapsed.add(name)};
+ node(node(box,'summary',name),'span',checked+' / '+all.length);
+ for(const id of matches){let a=val(id),row=node(box,'div','','item'+(a.done?' done':'')+(tab?' task':'')),lab=node(row,'label'),cb=node(lab,'input');cb.type='checkbox';cb.checked=!!a.done;cb.onchange=()=>change(id,{done:cb.checked},cb.checked?'Отмечено':'Отметка снята');
+ let txt=node(lab,'span','','txt');node(txt,'span',a.title,'name');if(a.note)node(txt,'span',a.note,'sub');if(a.qty)node(lab,'span',a.qty,'qty');
+ if(!tab){let e=node(row,'button','•••','edit');e.setAttribute('aria-label','Изменить '+a.title);e.onclick=()=>edit(id)}
+ }}
+ $('#count').textContent=(tab===1?'Готово ':'Куплено ')+done+' из '+total;$('#bar').style.width=100*done/total+'%';
+ $('#empty').hidden=!!main.childElementCount;$('#empty').textContent=query?'Ничего не найдено':f===1?'Всё готово!':'Пока нет отметок';
+}
+function toast(text,undo){clearTimeout(timer);$('#msg span').textContent=text;$('#undo').hidden=!undo;$('#undo').onclick=undo||null;$('#msg').hidden=false;timer=setTimeout(()=>$('#msg').hidden=true,4200)}
+function change(id,patch,message){let old=val(id);state[id]={...state[id],...patch};pending[id]={...pending[id],...patch};cache();render();if(message)toast(message,()=>{let rev={};for(let k in patch)rev[k]=old[k]??(k==='done'?false:'');change(id,rev);$('#msg').hidden=true});refresh()}
+function edit(id){if(!id)return toast('Все дополнительные строки заняты');editing=id;let a=val(id);$('#name').value=a.title||'';$('#qty').value=a.qty||'';$('#remove').hidden=id<75||!a.title;dialog.showModal()}
+$('#add').onclick=()=>edit(extra.find(id=>!val(id).title));$('#cancel').onclick=()=>dialog.close();$('#remove').onclick=()=>{dialog.close();change(editing,{title:'',qty:'',done:false},'Удалено')};
+$('form').onsubmit=e=>{e.preventDefault();let title=$('#name').value.trim();if(!title)return;dialog.close();find.value='';f=0;let add=editing>=75&&!val(editing).title;if(add)collapsed.delete('Мои дополнения');change(editing,{title,qty:$('#qty').value.trim()},'Сохранено');if(add)scrollTo(0,0)};
+find.oninput=()=>{render();scrollTo(0,0)};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Личная ссылка скопирована')}catch{prompt('Личная ссылка',location.href)}};
+async function rpc(id,p={}){
+ let ctl=new AbortController(),alarm=setTimeout(()=>ctl.abort(),11000);
+ try{let response=await fetch('https://iwlzkbkvueeypcpbptep.supabase.co/rest/v1/rpc/eve_sync',{method:'POST',headers:{apikey:'sb_publishable_113SZ8e90hMba0tWCp2z7A_ebOahWL_','Content-Type':'application/json'},body:JSON.stringify({p_key:key,p_slot:id?Number(id):null,p_done:p.done??null,p_label:p.title??null,p_amount:p.qty??null}),signal:ctl.signal,cache:'no-store',keepalive:true});
+ if(!response.ok)throw Error(response.status);let data=await response.json();if(!Array.isArray(data)||id&&data[0]?.item!==Number(id))throw Error('sync');return data}finally{clearTimeout(alarm)}}
+function status(s,w=false){sync.classList.toggle('bad',w);sync.textContent=s}
+async function refresh(){
+ if(busy)return;busy=true;
+ try{if(!navigator.onLine)throw Error('offline');
+ do{
+ while(Object.keys(pending).length){status('Сохраняю…');let id=Object.keys(pending)[0],patch=pending[id];await rpc(id,patch);if(patch===pending[id])delete pending[id];cache()}
+ let rows=await rpc(),changed=false;
+ for(let {item:id,done,title,qty} of rows){let next={done,...(title||id>=75?{title,qty}:{}),...pending[id]};if(JSON.stringify(state[id])!==JSON.stringify(next)){state[id]=next;changed=true}}
+ if(changed){cache();render()}
+ }while(Object.keys(pending).length);
+ status('✓ Синхронизировано')
+ }catch{status(local?'Только на устройстве ↻':'Не сохранено ↻',true)}finally{busy=false}}
+sync.onclick=refresh;window.addEventListener('online',refresh);window.addEventListener('offline',()=>status('Нет сети ↻',true));document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});setInterval(()=>{if(!document.hidden)refresh()},20000);render();refresh();
+</script></html>
